@@ -15,3 +15,14 @@
                 <&gpio1 4 GPIO_ACTIVE_HIGH>,
                 <&gpio0 11 GPIO_ACTIVE_HIGH>;
 };
+
+/ {
+    behaviors {
+        ftv_mac: ftv_mac { compatible = "zmk,behavior-ft-vial-macro"; #binding-cells = <1>; };
+        ftv_td: ftv_td { compatible = "zmk,behavior-ft-vial-tap-dance"; #binding-cells = <1>; };
+    };
+    ft_vial_refs {
+        refs = <&kp &mt &lt &mo &to &tog &sl &sk &trans &none &bt &out &bootloader
+                &sys_reset &caps_word &key_repeat &gresc &ftv_mac &ftv_td>;
+    };
+};

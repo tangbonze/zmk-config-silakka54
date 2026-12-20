@@ -1,11 +1,11 @@
-# Silakka54 Reversible B · ZMK
+# Silakka54 FaceDown · ZMK-Vial
 
 适用于芯片面朝下的 FaceDown 共板 PCB、无名 Pro Micro nRF52840 和原厂 UF2 bootloader。固件文件名中的 MCU-F / MCU-B 指主控模块本体所在的面。主控芯片面朝向键盘 PCB，使用 2×12 针，USB-C 朝板上沿。主控与轴座、二极管、电源开关、Reset、电池座分装在 PCB 两面。
 
 | 半边 | 元件焊接面 | 主控模块安装面 | 只闭合这一组焊桥 | 电池座 | 固件 |
 | --- | --- | --- | --- | --- | --- |
-| 左手 | B.Cu | F.Cu | JP1、JP3、JP4 | J2 | [左手 Studio Unlocked · MCU-F](firmware/silakka54-b-left-central-facedown-mcu-F-studio-unlocked.uf2) |
-| 右手 | F.Cu | B.Cu | JP6、JP7、JP8 | J1 | [右手从机 · MCU-B](firmware/silakka54-b-right-peripheral-facedown-mcu-B.uf2) |
+| 左手 | B.Cu | F.Cu | JP1、JP3、JP4 | J2 | [左手 Vial · MCU-F](firmware/silakka54-b-left-central-facedown-mcu-F-vial.uf2) |
+| 右手 | F.Cu | B.Cu | JP6、JP7、JP8 | J1 | [右手从机 · MCU-B](firmware/silakka54-b-right-peripheral-facedown-mcu-B-vial.uf2) |
 
 焊桥只按主控模块所在面选择。接电池前，用万用表确认电池座丝印负脚通主控 GND，正脚经电源开关通主控 RAW，按下 Reset 时 RST 通 GND。本包固件对应芯片面朝下版本。
 
@@ -18,9 +18,11 @@
 
 采用原版 Silakka54 的 QWERTY 与 Fn 键位。按住左手中间拇指键启用 Fn。Fn+Q/W/E/R/T 切换五个蓝牙槽位，Fn+Tab 清除当前槽位，Fn+A 和 Fn+S 分别切换到 USB 和蓝牙输出。
 
-## ZMK Studio
+## Vial
 
-Studio 在左手主机上运行，默认解锁。已刷入同一块 FaceDown PCB 的右手固件时，只需更新左手。用 USB 连接左手，在 Chrome 或 Edge 打开 [ZMK Studio](https://zmk.studio/) 并选择 Silakka54。如果键盘同时连了蓝牙，按 Fn+A 切到 USB 输出。也可使用桌面版通过蓝牙连接，按 Fn+S 切到蓝牙输出。
+先给左右手分别刷本分支的 UF2。用 USB 数据线连接左手主机，在 [Vial](https://vial.rocks/) 里选择 Silakka54。界面要求解锁时，按提示同时按住左手左上角的两个键（默认 Esc 和 1）。通过蓝牙使用时，键盘会继续使用已经保存的键位。
+
+Vial 采用 [FalbaTech zmk-vial](https://github.com/falbatech/zmk-vial) 模块，版本固定在 `config/west.yml`。54 个有键位置和 6 个空位来自 PCB 的 5×12 分体矩阵。布局源为 `config/ft_vial/silakka54_facedown/` 下的两个 JSON 文件。修改布局后可用模块自带的生成脚本更新头文件。
 
 ## 编译
 
@@ -28,7 +30,7 @@ Studio 在左手主机上运行，默认解锁。已刷入同一块 FaceDown PCB
 
 ```sh
 silakka_config=/absolute/path/to/Silakka54-ZMK
-west build -s zmk/app -b nice_nano_v2 -d build/silakka-front -S studio-rpc-usb-uart -- -DSHIELD=silakka54_b_front -DZMK_CONFIG="$silakka_config/config" -DZMK_EXTRA_MODULES="$silakka_config"
+west build -s zmk/app -b nice_nano_v2 -d build/silakka-front -- -DSHIELD=silakka54_b_front -DZMK_CONFIG="$silakka_config/config" -DZMK_EXTRA_MODULES="$silakka_config"
 west build -s zmk/app -b nice_nano_v2 -d build/silakka-back -- -DSHIELD=silakka54_b_back -DZMK_CONFIG="$silakka_config/config" -DZMK_EXTRA_MODULES="$silakka_config"
 ```
 
