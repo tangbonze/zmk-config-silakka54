@@ -22,7 +22,7 @@
 
 先给左右手分别刷本分支的 UF2。用 USB 数据线连接左手主机，在 [Vial](https://vial.rocks/) 里选择 Silakka54。界面要求解锁时，按提示同时按住左手左上角的两个键（默认 Esc 和 1）。通过蓝牙使用时，键盘会继续使用已经保存的键位。
 
-Vial 采用 [FalbaTech zmk-vial](https://github.com/falbatech/zmk-vial) 模块，版本固定在 `config/west.yml`。54 个有键位置和 6 个空位来自 PCB 的 5×12 分体矩阵。布局源为 `config/ft_vial/silakka54_facedown/` 下的两个 JSON 文件。修改布局后可用模块自带的生成脚本更新头文件。
+Vial 采用 [tangbonze/zmk-vial](https://github.com/tangbonze/zmk-vial) 模块，版本固定在 `config/west.yml`。54 个有键位置和 6 个空位来自 PCB 的 5×12 分体矩阵。布局源为 `config/ft_vial/silakka54_facedown/` 下的两个 JSON 文件。修改布局后用模块自带的生成脚本更新头文件，传入 `--no-encoders`。
 
 ## 编译
 

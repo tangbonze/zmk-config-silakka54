@@ -4,8 +4,8 @@ manifest:
       url-base: https://github.com/zmkfirmware
   projects:
     - name: zmk-vial
-      url: https://github.com/falbatech/zmk-vial
-      revision: d8925343b16545ec1f90d9a001299ac550bb20dc
+      url: https://github.com/tangbonze/zmk-vial
+      revision: 212a2ce788766f20be5d1506558daccc2f95eb61
     - name: zmk
       remote: zmkfirmware
       revision: v0.3.0
