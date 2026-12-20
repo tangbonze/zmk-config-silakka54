@@ -16,11 +16,19 @@
 3. 用左半边连接 USB，或在电脑、手机的蓝牙设置中配对 `Silakka54`。
 4. 如果主控曾配对过其他分体并且现在连不上，可以先给两片各刷一次 [清配对固件](firmware/silakka54-b-settings-reset.uf2)，然后分别刷回正常固件。清配对会清除已保存的连接。
 
-采用原版 Silakka54 的 QWERTY 与 Fn 键位。按住左手中间拇指键启用 Fn。Fn+Q/W/E/R/T 切换五个蓝牙槽位，Fn+Tab 清除当前槽位，Fn+A 和 Fn+S 分别切换到 USB 和蓝牙输出。
+## 默认键位
+
+按 [Sofle 四层键位](https://github.com/tangbonze/zmk-config-sofle/blob/ff3449963394f2dc7cffca5b526ceb0ba379a9ff/config/sofle.keymap) 适配。右上角为 Alt，左上角为反引号，Esc 在 Q 左侧，Tab 在 A 左侧。拇指键从左到右为 Ctrl、Lower、回车、空格、退格（长按 Raise）、GUI。
+
+- 按住 Lower 使用 F 键和符号。
+- 按住 Raise 后按 1–5 选择蓝牙槽位，按反引号清除当前槽位。I/J/K/L 为上、左、下、右。
+- 同时按住 Lower 和 Raise 进入 Adjust。按左拇指 Ctrl 切换 USB/蓝牙输出，右拇指 GUI 进入刷写模式。W/E/R 控制上一曲、播放暂停、下一曲，I/O/P 控制静音、音量减、音量加。
+
+已保存的改键可能覆盖新默认值。需要恢复时先备份自定义键位，再在改键工具中恢复默认。
 
 ## Vial
 
-先给左右手分别刷本分支的 UF2。用 USB 数据线连接左手主机，在 [Vial](https://vial.rocks/) 里选择 Silakka54。界面要求解锁时，按提示同时按住左手左上角的两个键（默认 Esc 和 1）。通过蓝牙使用时，键盘会继续使用已经保存的键位。
+先给左右手分别刷本分支的 UF2。用 USB 数据线连接左手主机，在 [Vial](https://vial.rocks/) 里选择 Silakka54。界面要求解锁时，按提示同时按住左手左上角的两个键（默认反引号和 1）。通过蓝牙使用时，键盘会继续使用已经保存的键位。
 
 Vial 采用 [tangbonze/zmk-vial](https://github.com/tangbonze/zmk-vial) 模块，版本固定在 `config/west.yml`。54 个有键位置和 6 个空位来自 PCB 的 5×12 分体矩阵。布局源为 `config/ft_vial/silakka54_facedown/` 下的两个 JSON 文件。修改布局后用模块自带的生成脚本更新头文件，传入 `--no-encoders`。
 
