@@ -1,0 +1,37 @@
+# Silakka54 Reversible B · ZMK
+
+适用于芯片面朝下的 FaceDown 共板 PCB、无名 Pro Micro nRF52840 和原厂 UF2 bootloader。固件文件名中的 MCU-F / MCU-B 指主控模块本体所在的面。主控芯片面朝向键盘 PCB，使用 2×12 针，USB-C 朝板上沿。主控与轴座、二极管、电源开关、Reset、电池座分装在 PCB 两面。
+
+| 半边 | 元件焊接面 | 主控模块安装面 | 只闭合这一组焊桥 | 电池座 | 固件 |
+| --- | --- | --- | --- | --- | --- |
+| 左手 | B.Cu | F.Cu | JP1、JP3、JP4 | J2 | [左手 Studio Unlocked · MCU-F](firmware/silakka54-b-left-central-facedown-mcu-F-studio-unlocked.uf2) |
+| 右手 | F.Cu | B.Cu | JP6、JP7、JP8 | J1 | [右手从机 · MCU-B](firmware/silakka54-b-right-peripheral-facedown-mcu-B.uf2) |
+
+焊桥只按主控模块所在面选择。接电池前，用万用表确认电池座丝印负脚通主控 GND，正脚经电源开关通主控 RAW，按下 Reset 时 RST 通 GND。本包固件对应芯片面朝下版本。
+
+## 刷写
+
+1. 分别用 USB 连接每片主控，连续按两次侧边 Reset 进入 UF2 模式。
+2. 把对应的 UF2 拷入出现的 USB 磁盘。重启后，两半通电会自动建立分体连接。
+3. 用左半边连接 USB，或在电脑、手机的蓝牙设置中配对 `Silakka54`。
+4. 如果主控曾配对过其他分体并且现在连不上，可以先给两片各刷一次 [清配对固件](firmware/silakka54-b-settings-reset.uf2)，然后分别刷回正常固件。清配对会清除已保存的连接。
+
+采用原版 Silakka54 的 QWERTY 与 Fn 键位。按住左手中间拇指键启用 Fn。Fn+Q/W/E/R/T 切换五个蓝牙槽位，Fn+Tab 清除当前槽位，Fn+A 和 Fn+S 分别切换到 USB 和蓝牙输出。
+
+## ZMK Studio
+
+Studio 在左手主机上运行，默认解锁。已刷入同一块 FaceDown PCB 的右手固件时，只需更新左手。用 USB 连接左手，在 Chrome 或 Edge 打开 [ZMK Studio](https://zmk.studio/) 并选择 Silakka54。如果键盘同时连了蓝牙，按 Fn+A 切到 USB 输出。也可使用桌面版通过蓝牙连接，按 Fn+S 切到蓝牙输出。
+
+## 编译
+
+`_front` 和 `_back` 分别表示主控装 F 面和 B 面。构建基于 ZMK v0.3.0 和 `nice_nano_v2`，仓库内附 GitHub Actions 构建矩阵。从已初始化并且执行过 `west update`、`west zephyr-export` 的 ZMK v0.3.0 工作区运行以下命令，替换配置包的绝对路径。
+
+```sh
+silakka_config=/absolute/path/to/Silakka54-ZMK
+west build -s zmk/app -b nice_nano_v2 -d build/silakka-front -S studio-rpc-usb-uart -- -DSHIELD=silakka54_b_front -DZMK_CONFIG="$silakka_config/config" -DZMK_EXTRA_MODULES="$silakka_config"
+west build -s zmk/app -b nice_nano_v2 -d build/silakka-back -- -DSHIELD=silakka54_b_back -DZMK_CONFIG="$silakka_config/config" -DZMK_EXTRA_MODULES="$silakka_config"
+```
+
+UF2 输出在相应目录的 `zephyr/zmk.uf2`。已核对编译后的 GPIO、54 个键位坐标、分体角色和 UF2 格式。尚未在实物上刷写测试。
+
+[无名 nRF52840 刷写资料](https://www.nologo.tech/product/otherboard/NRF52840.html) · [Silakka54 原版键图](https://github.com/Squalius-cephalus/silakka54/blob/75d168c5eaea4bdb635313a8fbcdd6d7009b212f/firmware/keymaps/default/keymap.c) · [ZMK 分体配对排查](https://zmk.dev/docs/troubleshooting/connection-issues)

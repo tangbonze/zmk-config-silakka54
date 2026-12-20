@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: MIT
+
+if SHIELD_SILAKKA54_B_FRONT
+
+config ZMK_KEYBOARD_NAME
+    default "Silakka54"
+
+config ZMK_SPLIT_ROLE_CENTRAL
+    default y
+
+endif
+
+if SHIELD_SILAKKA54_B_FRONT || SHIELD_SILAKKA54_B_BACK
+
+config ZMK_SPLIT
+    default y
+
+endif

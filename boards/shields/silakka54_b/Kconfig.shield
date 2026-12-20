@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+
+config SHIELD_SILAKKA54_B_FRONT
+    def_bool $(shields_list_contains,silakka54_b_front)
+
+config SHIELD_SILAKKA54_B_BACK
+    def_bool $(shields_list_contains,silakka54_b_back)

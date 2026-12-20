@@ -1,0 +1,4 @@
+name: silakka54-reversible-b
+build:
+  settings:
+    board_root: .
