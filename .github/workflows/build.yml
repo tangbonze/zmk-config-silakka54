@@ -1,10 +1,14 @@
-name: Build ZMK firmware
+name: Build ZMK firmware (ZMK Studio)
 
 on:
   push:
+    branches:
+      - zmk-studio
   pull_request:
   workflow_dispatch:
 
 jobs:
   build:
     uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@v0.3.0
+    with:
+      archive_name: zmk-firmware
