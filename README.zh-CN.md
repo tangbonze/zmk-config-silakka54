@@ -47,8 +47,8 @@
 ## 使用 Vial（ZMK-Vial）
 
 1. 分别刷入左右手固件（左手 = 主机，右手 = 从机）。
-2. 用 **USB** 连接**左手**（`Silakka54`），打开 [Vial](https://vial.rocks/) 或 Vial 桌面客户端。
-- **键盘名称：** `Silakka54`（定义文件：`config/ft_vial/silakka54_facedown/ft_vial_keyboard.h`，USB Vial）
+2. 用 **USB** 连接**左手**（`Silakka54 by Keebnerd`），打开 [Vial](https://vial.rocks/) 或 Vial 桌面客户端。
+- **键盘名称：** `Silakka54 by Keebnerd`（蓝牙名：`Silakka54`，USB 厂商名：`Keebnerd`；定义文件：`config/ft_vial/silakka54_facedown/ft_vial_keyboard.h`）
 - **解锁组合键：** Vial 提示解锁时，按住左手左上角两颗键（默认 `` ` `` 和 `1`）
 
 ### Vial 功能

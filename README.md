@@ -47,8 +47,8 @@ Download from **GitHub Actions → latest run → Artifacts → `zmk-firmware`**
 ## Using Vial (ZMK-Vial)
 
 1. Flash both halves (left = central, right = peripheral).
-2. Connect the **left half** (`Silakka54`) over **USB** and open [Vial](https://vial.rocks/) or the Vial desktop app.
-- **Keyboard name:** `Silakka54` (definition: `config/ft_vial/silakka54_facedown/ft_vial_keyboard.h`, USB Vial)
+2. Connect the **left half** (`Silakka54 by Keebnerd`) over **USB** and open [Vial](https://vial.rocks/) or the Vial desktop app.
+- **Keyboard name:** `Silakka54 by Keebnerd` (BLE: `Silakka54`, USB manufacturer: `Keebnerd`; definition: `config/ft_vial/silakka54_facedown/ft_vial_keyboard.h`)
 - **Unlock combo:** Hold the two top-left keys on the left half (default `` ` `` and `1`) when Vial asks to unlock
 
 ### Vial Features
