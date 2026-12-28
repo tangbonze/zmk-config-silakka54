@@ -53,6 +53,8 @@ manifest:
       import: true
     - name: zmk-feature-runtime-macro
     - name: zmk-feature-runtime-combo
+    # 运行时连击（Tap Dance）
+    - name: zmk-feature-runtime-tapdance
     - name: zmk-feature-input-stream
     - name: zmk-feature-module-physical-layout
     - name: zmk-module-runtime-input-processor
