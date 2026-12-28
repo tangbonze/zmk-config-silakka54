@@ -3,7 +3,7 @@
 if SHIELD_SILAKKA54_B_FRONT
 
 config ZMK_KEYBOARD_NAME
-    default "Silakka54"
+    default "Silakka54 by Keebnerd"
 
 config ZMK_SPLIT_ROLE_CENTRAL
     default y
