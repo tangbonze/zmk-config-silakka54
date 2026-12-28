@@ -1,11 +1,4 @@
+# Default west entry: dependencies download into <repo>/dependencies
 manifest:
-  remotes:
-    - name: zmkfirmware
-      url-base: https://github.com/zmkfirmware
-  projects:
-    - name: zmk
-      remote: zmkfirmware
-      revision: v0.3.0
-      import: app/west.yml
   self:
-    path: config
+    import: west-isolated.yml

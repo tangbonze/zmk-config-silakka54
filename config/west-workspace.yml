@@ -1,0 +1,3 @@
+manifest:
+  self:
+    import: config/west-dependency.yml

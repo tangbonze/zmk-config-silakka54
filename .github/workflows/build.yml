@@ -1,14 +1,62 @@
-name: Build ZMK firmware (ZMK Studio)
+name: Build ZMK firmware (DYA Studio)
 
 on:
   push:
     branches:
-      - zmk-studio
+      - DYA
   pull_request:
   workflow_dispatch:
+    inputs:
+      release:
+        description: "Create Release with tag (e.g. v1.0.0); leave blank to only build"
+        required: false
+  schedule:
+    - cron: '0 11 * * 5'
 
 jobs:
   build:
-    uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@v0.3.0
-    with:
-      archive_name: zmk-firmware
+    runs-on: ubuntu-latest
+    container:
+      image: zmkfirmware/zmk-build-arm:stable
+    name: Build
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Cache west modules
+        uses: actions/cache@v4
+        continue-on-error: true
+        env:
+          cache_name: cache-west-modules
+        with:
+          path: dependencies/
+          key: ${{ runner.os }}-build-${{ env.cache_name }}-${{ hashFiles('config/west*.yml') }}
+          restore-keys: |
+            ${{ runner.os }}-build-${{ env.cache_name }}-
+
+      - name: Init west workspace
+        run: |
+          git config --global --add safe.directory ${{ github.workspace }}
+          west init -l config --mf west-isolated.yml
+          west update --narrow
+          west zephyr-export
+
+      - name: Build
+        run: west zmk-build -d ./build -q
+
+      - name: Collect artifacts
+        shell: sh -x {0}
+        run: |
+          mkdir -p artifacts
+          find ./build -type f -path '*/zephyr/zmk.uf2' \
+            | while read -r f; do
+                echo "Found: $f"
+                name=$(basename "$(dirname "$(dirname "$f")")")
+                mv "$f" "artifacts/${name}.uf2"
+              done
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: zmk-firmware
+          path: artifacts

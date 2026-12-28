@@ -1,11 +1,15 @@
+# Silakka54 FaceDown build matrix (DYA Studio)
+# Driven by `west zmk-build` (cormoran/zmk-west-commands).
+---
 include:
-  - board: nice_nano_v2
+  - board: nice_nano//zmk
     shield: silakka54_b_front
-    snippet: studio-rpc-usb-uart
-    artifact-name: silakka54-b-left-central-facedown-mcu-F-studio-unlocked
-  - board: nice_nano_v2
+    snippets: [silakka54-central, studio-rpc-usb-uart]
+    artifact: silakka54-b-left-central-facedown-mcu-F-dya
+  - board: nice_nano//zmk
     shield: silakka54_b_back
-    artifact-name: silakka54-b-right-peripheral-facedown-mcu-B
-  - board: nice_nano_v2
+    snippets: [silakka54-peripheral]
+    artifact: silakka54-b-right-peripheral-facedown-mcu-B-dya
+  - board: nice_nano//zmk
     shield: settings_reset
-    artifact-name: silakka54-b-settings-reset
+    artifact: silakka54-b-settings-reset
