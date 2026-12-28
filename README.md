@@ -1,47 +1,108 @@
-# Silakka54 FaceDown · ZMK-Vial
+# zmk-config-silakka54
 
-适用于芯片面朝下的 FaceDown 共板 PCB、无名 Pro Micro nRF52840 和原厂 UF2 bootloader。固件文件名中的 MCU-F / MCU-B 指主控模块本体所在的面。主控芯片面朝向键盘 PCB，使用 2×12 针，USB-C 朝板上沿。主控与轴座、二极管、电源开关、Reset、电池座分装在 PCB 两面。
+**English** · [简体中文](./README.zh-CN.md)
 
-| 半边 | 元件焊接面 | 主控模块安装面 | 只闭合这一组焊桥 | 电池座 | 固件 |
+> **Current branch:** **`zmk-vial`** — ZMK + `tangbonze/zmk-vial` (Vial protocol support)
+
+Unified ZMK firmware repository for the **Silakka54** split keyboard, maintained across three branches: **`zmk-studio`** (default), **`DYA`**, and **`zmk-vial`**.
+
+## Firmware Branches & Comparison
+
+| Branch | ZMK Base | Configurator | Connection | Key Features | Display / Variants |
 | --- | --- | --- | --- | --- | --- |
-| 左手 | B.Cu | F.Cu | JP1、JP3、JP4 | J2 | [左手 Vial · MCU-F](firmware/silakka54-b-left-central-facedown-mcu-F-vial.uf2) |
-| 右手 | F.Cu | B.Cu | JP6、JP7、JP8 | J1 | [右手从机 · MCU-B](firmware/silakka54-b-right-peripheral-facedown-mcu-B-vial.uf2) |
+| [`zmk-studio (default)`](https://github.com/tangbonze/zmk-config-silakka54/tree/zmk-studio) | Official ZMK `v0.3.0` | [ZMK Studio](https://zmk.studio/) | USB (unlocked by default) | Stable official ZMK release, visual keymap & layer editing, minimal footprint | No display (FaceDown PCB) |
+| [`DYA`](https://github.com/tangbonze/zmk-config-silakka54/tree/DYA) | `cormoran/zmk` `main+dya` + Zephyr 4.1 | [DYA Studio](https://studio.dya.cormoran.works/) | USB & Web Bluetooth | Runtime macros/combos, BLE profile manager, OS detection & auto default layer, chatter diagnostics, watchdog, battery history, ZMK KeyTester (WebHID) | No display (FaceDown PCB) |
+| **`zmk-vial`** (current) | Official ZMK `main` + [`tangbonze/zmk-vial`](https://github.com/tangbonze/zmk-vial) | [Vial](https://vial.rocks/) / Vial desktop | USB | QMK/Vial-compatible keymap, 16 macros, 8 tap dances, 8 combos, 8 key overrides, matrix tester, QMK settings | No display (FaceDown PCB) |
 
-焊桥只按主控模块所在面选择。接电池前，用万用表确认电池座丝印负脚通主控 GND，正脚经电源开关通主控 RAW，按下 Reset 时 RST 通 GND。本包固件对应芯片面朝下版本。
+## About Silakka54
 
-## 刷写
+[Silakka54](https://github.com/Squalius-cephalus/silakka54) is a 54-key (6×4 + 3 thumb keys per half) split ergonomic keyboard.
 
-1. 分别用 USB 连接每片主控，连续按两次侧边 Reset 进入 UF2 模式。
-2. 把对应的 UF2 拷入出现的 USB 磁盘。重启后，两半通电会自动建立分体连接。
-3. 用左半边连接 USB，或在电脑、手机的蓝牙设置中配对 `Silakka54`。
-4. 如果主控曾配对过其他分体并且现在连不上，可以先给两片各刷一次 [清配对固件](firmware/silakka54-b-settings-reset.uf2)，然后分别刷回正常固件。清配对会清除已保存的连接。
+This repository targets the **Reversible B FaceDown PCB** with chip-face-down Pro Micro nRF52840 (2×12 pin headers, USB-C facing the top edge). `MCU-F` / `MCU-B` in firmware filenames indicates which PCB side the controller module sits on.
 
-## 默认键位
+| Half | Component Side | MCU Side | Solder Jumpers (ONLY this set) | Battery Header | Shield |
+| --- | --- | --- | --- | --- | --- |
+| Left (central) | `B.Cu` | `F.Cu` | `JP1`, `JP3`, `JP4` | `J2` | `silakka54_b_front` |
+| Right (peripheral) | `F.Cu` | `B.Cu` | `JP6`, `JP7`, `JP8` | `J1` | `silakka54_b_back` |
 
-按 [Sofle 四层键位](https://github.com/tangbonze/zmk-config-sofle/blob/ff3449963394f2dc7cffca5b526ceb0ba379a9ff/config/sofle.keymap) 适配。右上角为 Alt，左上角为反引号，Esc 在 Q 左侧，Tab 在 A 左侧。拇指键从左到右为 Ctrl、Lower、回车、空格、退格（长按 Raise）、GUI。
+> Before attaching a battery, verify with a multimeter that battery `−` goes to `GND`, `+` goes through the power switch to `RAW`, and `RST` shorts to `GND` when pressed. Hardware references: [nRF52840 flashing guide](https://www.nologo.tech/product/otherboard/NRF52840.html) · [ZMK split troubleshooting](https://zmk.dev/docs/troubleshooting/connection-issues).
 
-- 按住 Lower 使用 F 键和符号。
-- 按住 Raise 后按 1–5 选择蓝牙槽位，按反引号清除当前槽位。I/J/K/L 为上、左、下、右。
-- 同时按住 Lower 和 Raise 进入 Adjust。按左拇指 Ctrl 切换 USB/蓝牙输出，右拇指 GUI 进入刷写模式。W/E/R 控制上一曲、播放暂停、下一曲，I/O/P 控制静音、音量减、音量加。
+## Firmware Variants (`zmk-vial`)
 
-已保存的改键可能覆盖新默认值。需要恢复时先备份自定义键位，再在改键工具中恢复默认。
+Download from **GitHub Actions → latest run → Artifacts → `zmk-firmware`**:
 
-## Vial
+| Artifact | Half | Description |
+| --- | --- | --- |
+| `silakka54-b-left-central-facedown-mcu-F-vial.uf2` | Left (central · MCU-F) | ZMK-Vial USB (also in `firmware/`) |
+| `silakka54-b-right-peripheral-facedown-mcu-B-vial.uf2` | Right (peripheral · MCU-B) | Split peripheral (also in `firmware/`) |
+| `silakka54-b-settings-reset.uf2` | Either half | Clear saved pairing & runtime settings |
 
-先给左右手分别刷本分支的 UF2。用 USB 数据线连接左手主机，在 [Vial](https://vial.rocks/) 里选择 Silakka54。界面要求解锁时，按提示同时按住左手左上角的两个键（默认反引号和 1）。通过蓝牙使用时，键盘会继续使用已经保存的键位。
+### Flashing Steps
+1. Connect one half over USB and double-tap the Reset button to enter UF2 bootloader mode.
+2. Drag the matching `.uf2` file onto the mounted USB drive (left → central, right → peripheral).
+3. If the halves fail to pair after switching firmware branches, flash `settings_reset` on both halves first, then re-flash the normal firmware.
 
-Vial 采用 [tangbonze/zmk-vial](https://github.com/tangbonze/zmk-vial) 模块，版本固定在 `config/west.yml`。54 个有键位置和 6 个空位来自 PCB 的 5×12 分体矩阵。布局源为 `config/ft_vial/silakka54_facedown/` 下的两个 JSON 文件。修改布局后用模块自带的生成脚本更新头文件，传入 `--no-encoders`。
+> ⚠️ Always flash the **left** file to the left half (central) and the **right** file to the right half (peripheral). Swapping halves leaves the keyboard unresponsive.
 
-## 编译
+## Using Vial (ZMK-Vial)
 
-`_front` 和 `_back` 分别表示主控装 F 面和 B 面。构建基于 ZMK v0.3.0 和 `nice_nano_v2`，仓库内附 GitHub Actions 构建矩阵。从已初始化并且执行过 `west update`、`west zephyr-export` 的 ZMK v0.3.0 工作区运行以下命令，替换配置包的绝对路径。
+1. Flash both halves (left = central, right = peripheral).
+2. Connect the **left half** (`Silakka54`) over **USB** and open [Vial](https://vial.rocks/) or the Vial desktop app.
+- **Keyboard name:** `Silakka54` (definition: `config/ft_vial/silakka54_facedown/ft_vial_keyboard.h`, USB Vial)
+- **Unlock combo:** Hold the two top-left keys on the left half (default `` ` `` and `1`) when Vial asks to unlock
 
-```sh
-silakka_config=/absolute/path/to/Silakka54-ZMK
-west build -s zmk/app -b nice_nano_v2 -d build/silakka-front -- -DSHIELD=silakka54_b_front -DZMK_CONFIG="$silakka_config/config" -DZMK_EXTRA_MODULES="$silakka_config"
-west build -s zmk/app -b nice_nano_v2 -d build/silakka-back -- -DSHIELD=silakka54_b_back -DZMK_CONFIG="$silakka_config/config" -DZMK_EXTRA_MODULES="$silakka_config"
+### Vial Features
+- Real-time keymap & layer editing (persisted on-keyboard via ZMK runtime keymap settings)
+- **16 Macros** (1024 B), **8 Tap Dances**, **8 Combos**, **8 Key Overrides**
+- Built-in **Matrix tester**, Bluetooth keys (under **User**), and partial QMK settings
+
+## Keymap Layout
+
+Generated by [`keymap-drawer`](https://github.com/caksoylar/keymap-drawer) and automatically updated by `.github/workflows/keymap_drawer.yml`.
+Full combined diagram: [`keymap-drawer/silakka54.svg`](keymap-drawer/silakka54.svg).
+
+Adapted from `tangbonze/zmk-config-sofle` (`config/sofle.keymap`):
+
+| Index | Layer | Contents | Activation |
+| --- | --- | --- | --- |
+| 0 | `default` | Base QWERTY, `` ` `` top-left, `ALT` top-right, thumbs `CTRL / MO 1 / RET / SPACE / LT 2 BSPC / GUI` | Base layer |
+| 1 | `lower` | `F1`–`F12`, numbers, symbols | Hold left thumb #2 (`&mo 1`) |
+| 2 | `raise` | BT profiles 0–4, `BT_CLR`, arrows (`I/J/K/L`), navigation, clipboard | Hold right thumb #2 (`&lt 2 BACKSPACE`) |
+| 3 | `adjust` | `F1`–`F12`, brightness, media (`W/E/R`), volume (`I/O/P`), `&out OUT_TOG`, `&bootloader` | Hold `LOWER` + `RAISE` |
+
+**Default layer (`default`)**
+
+![default layer](keymap-drawer/layers/default.svg)
+
+**LOWER layer (`lower`)**
+
+![lower layer](keymap-drawer/layers/lower.svg)
+
+**RAISE layer (`raise`)**
+
+![raise layer](keymap-drawer/layers/raise.svg)
+
+**ADJUST layer (`adjust`)**
+
+![adjust layer](keymap-drawer/layers/adjust.svg)
+
+## Firmware Build
+
+Prebuilt `.uf2` files are available under **Actions → latest `zmk-vial` run → Artifacts → `zmk-firmware`**.
+
+To build locally with ZMK `v0.3.0` + [`tangbonze/zmk-vial`](https://github.com/tangbonze/zmk-vial):
+```bash
+west init -l config
+west update
+west zephyr-export
+# Build entries match build.yaml (board: nice_nano_v2)
 ```
 
-UF2 输出在相应目录的 `zephyr/zmk.uf2`。已核对编译后的 GPIO、54 个键位坐标、分体角色和 UF2 格式。尚未在实物上刷写测试。
+## Dependencies
 
-[无名 nRF52840 刷写资料](https://www.nologo.tech/product/otherboard/NRF52840.html) · [Silakka54 原版键图](https://github.com/Squalius-cephalus/silakka54/blob/75d168c5eaea4bdb635313a8fbcdd6d7009b212f/firmware/keymaps/default/keymap.c) · [ZMK 分体配对排查](https://zmk.dev/docs/troubleshooting/connection-issues)
+- [zmkfirmware/zmk](https://github.com/zmkfirmware/zmk) (`v0.3.0`)
+- [tangbonze/zmk-vial](https://github.com/tangbonze/zmk-vial)
+
+## License
+
+MIT
