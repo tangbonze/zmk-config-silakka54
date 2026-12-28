@@ -6,10 +6,13 @@
  *
  * Adapted from tangbonze/zmk-config-sofle @ ff344996, config/sofle.keymap.
  */
+#define ZMK_BEHAVIORS_KEEP_MKP
+
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/outputs.h>
+#include <dt-bindings/zmk/pointing.h>
 
 / {
     conditional_layers {
@@ -63,8 +66,27 @@
                 &kp C_BRI_UP    &trans          &kp C_PREV      &kp C_PP        &kp C_NEXT      &trans              &trans          &trans          &kp C_MUTE      &kp C_VOL_DN    &kp C_VOL_UP    &trans
                 &kp C_BRI_DN    &trans          &trans          &trans          &trans          &bt BT_SEL 0        &bt BT_SEL 1    &trans          &trans          &trans          &trans          &bt BT_CLR
                 &trans          &trans          &trans          &trans          &trans          &trans              &trans          &trans          &trans          &trans          &trans          &trans
-                                                                &out OUT_TOG    &trans          &trans              &trans          &trans          &bootloader
+                                                                &bootloader     &out OUT_TOG    &trans              &mo 0           &trans          &bootloader
             >;
         };
+    };
+};
+
+/ {
+    behaviors {
+        ftv_mac: ftv_mac {
+            compatible = "zmk,behavior-ft-vial-macro";
+            #binding-cells = <1>;
+        };
+        ftv_td: ftv_td {
+            compatible = "zmk,behavior-ft-vial-tap-dance";
+            #binding-cells = <1>;
+        };
+    };
+
+    /* Keep every behavior Vial can assign */
+    ft_vial_refs {
+        refs = <&kp &mt &lt &mo &to &tog &sl &sk &trans &none &bt &out &bootloader &sys_reset
+                &caps_word &key_repeat &gresc &mkp &mmv &msc &ftv_mac &ftv_td>;
     };
 };
